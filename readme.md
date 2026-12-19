@@ -4,7 +4,7 @@ Turn yourself into live ASCII art, with the background removed, and use it as yo
 
 Each webcam frame is passed through Robust Video Matting (RVM), a neural network made for separating people from the background in video, so only you become characters while the background stays black. Because RVM remembers previous frames, and the program adds its own smoothing on top, the outline and the characters stay steady instead of flickering. The ASCII image is built in real time from pre-drawn character tiles with NumPy, without drawing each character separately, and is sent straight to a virtual camera with `pyvirtualcam`, so video apps can pick it like a normal webcam. Everything runs locally on your computer.
 
-<img src="demo-gif.gif" width="600" alt="ASCII virtual camera demo">
+<img src="demo-gif.gif" width="500" alt="ASCII virtual camera demo">
 
 ## Requirements
 

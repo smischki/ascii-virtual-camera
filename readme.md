@@ -62,13 +62,6 @@ Every frame goes through these steps:
 6. **Build the image:** each character was drawn once at startup as a small image tile. NumPy picks the right tile for every cell at once and stitches them into one 1280 × 720 image.
 7. **Send:** the image goes to the virtual camera and the preview window.
 
-### Robust Video Matting
-
-Unlike models that treat every frame on its own, RVM is a **recurrent** network: it passes a memory from one frame to the next (the four `r1i` to `r4i` inputs in the code). This keeps the mask stable and lets it handle unclear frames, such as motion blur. It is a **matting** model, so it estimates how much of each pixel belongs to the person, which gives finer edges than a simple person/background decision.
-
-### The tile trick
-
-Drawing thousands of characters every frame in Python would be slow. Instead, every character in the ramp is drawn once at startup as a small image. Each frame, a grid of character positions selects all the tiles at once (`tiles[idx]`), and `transpose` plus `reshape` arrange them into a single image. Replacing loops with whole-array operations like this (vectorisation) is what makes it run in real time.
 
 ## Settings
 

@@ -87,14 +87,6 @@ The output must be exactly 1280 × 720 for the virtual camera. With `COLS = 160`
 - **Background showing through:** raise `ON` and `OFF`, light yourself from the front, and use a plain background.
 - **Slow:** lower `MODEL_W` and `MODEL_H` (for example 480 × 270, with `DOWNSAMPLE = 1.0`).
 
-## Project history
-
-This project grew step by step:
-
-1. **Brightness-only ASCII** of the whole webcam image
-2. **MediaPipe selfie segmentation** to remove the background, plus the **hand** and **pose** trackers to add back hands and arms the segmenter missed, with mask smoothing and thresholds against flicker
-3. **Robust Video Matting**, which replaced all three MediaPipe models with one video-aware network and gave cleaner, steadier results
-
 ## Credits
 
 - [Robust Video Matting](https://github.com/PeterL1n/RobustVideoMatting) by Shanchuan Lin et al., from the paper *Robust High-Resolution Video Matting with Temporal Guidance*. Check its license before using it in your own projects.

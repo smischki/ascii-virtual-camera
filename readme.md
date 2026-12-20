@@ -89,7 +89,7 @@ The output must be exactly 1280 × 720 for the virtual camera. With `COLS = 160`
 
 ## Credits
 
-- [Robust Video Matting](https://github.com/PeterL1n/RobustVideoMatting) by Shanchuan Lin et al., from the paper *Robust High-Resolution Video Matting with Temporal Guidance*. Check its license before using it in your own projects.
+- [Robust Video Matting](https://github.com/PeterL1n/RobustVideoMatting) by Shanchuan Lin et al., from the paper *Robust High-Resolution Video Matting with Temporal Guidance*.
 - [OpenCV](https://opencv.org), [NumPy](https://numpy.org), [ONNX Runtime](https://onnxruntime.ai) and [pyvirtualcam](https://github.com/letmaik/pyvirtualcam)
 
 ## Privacy

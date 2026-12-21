@@ -12,43 +12,104 @@ Each webcam frame is passed through Robust Video Matting (RVM), a neural network
 - A webcam
 - [OBS Studio](https://obsproject.com) installed, for its virtual camera driver (on macOS 13 or later, OBS 30 or later)
 
+| System | Virtual camera |
+|---|---|
+| macOS | [OBS Studio](https://obsproject.com) (on macOS 13 or later, OBS 30 or later) |
+| Windows | [OBS Studio](https://obsproject.com), or Unity Capture |
+| Linux | v4l2loopback |
+ 
+The Python code is the same on every system: `pyvirtualcam` finds whichever virtual camera is installed.
+ 
 ## Setup
-
+ 
+### macOS
+ 
 **1. Create a virtual environment and install the packages**
-
+ 
 ```bash
 python3 -m venv .venv
 source .venv/bin/activate
 pip install opencv-python numpy onnxruntime pyvirtualcam
 ```
-
+ 
 **2. Download the RVM model** into the project folder
-
+ 
 ```bash
 curl -L -O https://github.com/PeterL1n/RobustVideoMatting/releases/download/v1.0.0/rvm_mobilenetv3_fp32.onnx
 ```
-
-**3. Install the OBS virtual camera (macOS, one time only)**
-
+ 
+**3. Install the OBS virtual camera (one time only)**
+ 
 1. Install OBS and move it into the **Applications** folder.
 2. Open OBS and click **Start Virtual Camera**.
 3. If macOS blocks it, allow it in **System Settings → General → Login Items & Extensions → Camera Extensions**, then restart OBS.
 4. Click **Stop Virtual Camera** and quit OBS.
-
-## Usage
-
+ 
+### Windows
+ 
+**1. Create a virtual environment and install the packages** (in Command Prompt or PowerShell)
+ 
 ```bash
+python -m venv .venv
+.venv\Scripts\activate
+pip install opencv-python numpy onnxruntime pyvirtualcam
+```
+ 
+**2. Download the RVM model** into the project folder
+ 
+```bash
+curl -L -O https://github.com/PeterL1n/RobustVideoMatting/releases/download/v1.0.0/rvm_mobilenetv3_fp32.onnx
+```
+ 
+Or download it in your browser from the link above and move it into the project folder.
+ 
+**3. Install a virtual camera**
+ 
+Install [OBS Studio](https://obsproject.com). Its virtual camera is included, and no extra steps are needed. Alternatively, install **Unity Capture** if you don't want OBS.
+ 
+### Linux
+ 
+**1. Create a virtual environment and install the packages**
+ 
+```bash
+python3 -m venv .venv
+source .venv/bin/activate
+pip install opencv-python numpy onnxruntime pyvirtualcam
+```
+ 
+**2. Download the RVM model** into the project folder
+ 
+```bash
+curl -L -O https://github.com/PeterL1n/RobustVideoMatting/releases/download/v1.0.0/rvm_mobilenetv3_fp32.onnx
+```
+ 
+**3. Create a virtual camera with v4l2loopback** (example for Ubuntu)
+ 
+```bash
+sudo apt install v4l2loopback-dkms
+sudo modprobe v4l2loopback devices=1 exclusive_caps=1 card_label="ASCII Camera"
+```
+ 
+The `modprobe` command creates the virtual camera and needs to be run again after each restart. `exclusive_caps=1` helps browsers such as Chrome detect it.
+ 
+## Usage
+ 
+Activate the environment and start the program:
+ 
+```bash
+# macOS and Linux
 source .venv/bin/activate
 python camera.py
+ 
+# Windows
+.venv\Scripts\activate
+python camera.py
 ```
+ 
+Then choose the virtual camera in your video app: **OBS Virtual Camera** on macOS and Windows (or **Unity Video Capture** with Unity Capture), or **ASCII Camera** on Linux. Press **q** in the preview window to quit.
+ 
+On macOS, the first time, the system asks for camera permission for the app running Python (Terminal or VS Code). If the camera doesn't open, allow it in **System Settings → Privacy & Security → Camera** and restart that app.
 
-Then choose **OBS Virtual Camera** as your camera in your video app. If it doesn't appear, restart the video app.
-
-- A preview window shows what's being sent.
-- Press **q** in the preview window to quit.
-- OBS must be **closed** while the script runs, because only one program can use the virtual camera at a time.
-
-The first time, macOS asks for camera permission for the app running Python (Terminal or VS Code). If the camera doesn't open, allow it in **System Settings → Privacy & Security → Camera** and restart that app.
 
 ## How it works
 
